@@ -18,6 +18,11 @@ from app.models.resume import ATSScoreResponse
 
 _STANDARD_SECTIONS = ["experience", "education", "skills"]
 
+# Threshold constants for red flag detection
+_NON_ASCII_RATIO_THRESHOLD = 0.05  # Flag if >5% of characters are non-ASCII
+_TABLE_LAYOUT_PIPE_THRESHOLD = 10   # Flag if more than 10 pipe characters detected
+_VERY_SHORT_RESUME_WORD_COUNT = 50  # Flag if resume has fewer than 50 words
+
 _STOPWORDS = {
     "a", "an", "the", "and", "or", "but", "in", "on", "at", "to", "for",
     "of", "with", "by", "from", "is", "are", "was", "were", "be", "been",
